@@ -48,7 +48,7 @@ from operator import itemgetter
 # PART 1
 # input_data = [57,57,55,57,76,78,57,45,43,78,43,76,43,78,57,45,57,76,43,43,76]
 input_data = []
-with open( "part_1_data.txt", 'r' ) as f:
+with open( "input.txt", 'r' ) as f:
 	raw_data = f.readlines( )
 	input_data = [int(line.strip()) for line in raw_data]
 orders = {i: input_data.count(i) for i in input_data}
