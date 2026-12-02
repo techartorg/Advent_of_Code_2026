@@ -40,7 +40,6 @@ However, the robot's actual program is much longer. Starting at a red waypoint, 
 """
 
 from collections import Counter
-from importlib.resources import path
 from itertools import pairwise
 from pathlib import Path
 
