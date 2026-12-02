@@ -40,15 +40,16 @@ However, the robot's actual program is much longer. Starting at a red waypoint, 
 """
 
 from collections import Counter
+from importlib.resources import path
 from itertools import pairwise
 from pathlib import Path
 
-COLOR_VALUE: dict[str, int] = {c: i for i, c in enumerate("roygbv")}
 
 def part_1(program: str) -> None:
     path: str = "r" + "".join(program.split())
     moves: Counter[tuple[str, str]] = Counter(pairwise(path))
-    print(sum(((COLOR_VALUE[t] - COLOR_VALUE[p] - 1) % 6 + 1) * n for (p, t), n in moves.items()))
+    color_values: dict[str, int] = {c: i for i, c in enumerate("roygbv")}
+    print(sum(((color_values[t] - color_values[p] - 1) % 6 + 1) * n for (p, t), n in moves.items()))
 
 def part_2(program:str) -> None:
     print(6 * len(program) - max(map("rvbgyo".index, set(program))))
@@ -63,4 +64,3 @@ if __name__ == "__main__":
 
     part_1(program)
     part_2(program)
-    
